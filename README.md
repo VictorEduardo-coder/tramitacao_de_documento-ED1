@@ -1,8 +1,5 @@
 # Projeto final de Estruturas de Dados I - Tema 3 
 
-Este repositório contém a base do projeto para o **Tema 3 (Tramitação de documentos)**, correspondente aos requisitos 1 e 2 do trabalho: a implementação do TAD Grafo com lista de adjacência e o conjunto inicial de dados fictícios.
-
-No contexto do tema, cada vértice representa um setor de uma instituição e cada aresta direcionada de `A` para `B` indica que o setor `A` tem permissão para encaminhar documentos diretamente para o setor `B`.
 
 ---
 
