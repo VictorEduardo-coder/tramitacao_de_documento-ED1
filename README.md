@@ -63,10 +63,10 @@ Define os dados fictícios iniciais e entrega o grafo pronto para ser usado pelo
   Serve apenas para testar este módulo de forma isolada, sem interferir quando `dados.py` for importado pelos outros arquivos do grupo. Ele exibe a lista de adjacência inicial, testa a consulta em um setor comum (`PROTOCOLO`), em um setor sem saídas (`ARQUIVO`), em um setor inexistente (`ALMOXARIFADO`) e demonstra a suspensão do sentido `SECRETARIA -> JURIDICO` mantendo `JURIDICO -> SECRETARIA`.
 
 
-Validação e Cenários de Teste
+### 3.Validação e Cenários de Teste
 Abaixo estão documentadas as entradas e saídas obtidas na execução dos cenários obrigatórios e casos especiais no terminal.
 
-Cenário 1 — Consulta de vizinhos e caminho mínimo inicial (BFS)
+## 3.1.Cenário 1 — Consulta de vizinhos e caminho mínimo inicial (BFS)
 Entrada:
 
 Opção 2 →→ Setor: PROTOCOLO
@@ -86,7 +86,7 @@ Informe o setor de destino: ARQUIVO
 
 Caminho mínimo encontrado (3 repasse(s)):
 PROTOCOLO -> SECRETARIA -> DIRETORIA -> ARQUIVO
-Cenário 2 — Mudança de estado (suspensão de encaminhamento) e recálculo de rota
+## 3.2 - Cenário 2 — Mudança de estado (suspensão de encaminhamento) e recálculo de rota
 Suspensão do encaminhamento direto SECRETARIA -> DIRETORIA e nova solicitação de caminho mínimo entre PROTOCOLO e ARQUIVO, obrigando o algoritmo a encontrar uma rota alternativa.
 
 Entrada:
@@ -115,7 +115,7 @@ Informe o setor de destino: ARQUIVO
 
 Caminho mínimo encontrado (4 repasse(s)):
 PROTOCOLO -> SECRETARIA -> JURIDICO -> DIRETORIA -> ARQUIVO
-Cenário 3 — Destino inalcançável e origem igual ao destino
+## Cenário 3.3 — Destino inalcançável e origem igual ao destino
 Teste de rota impossível (a partir de ARQUIVO, que não possui saídas, até PROTOCOLO) e teste quando o documento já está no setor de destino.
 
 Entrada:
@@ -136,7 +136,7 @@ Escolha uma opção: 4
 Informe o setor de origem: TI
 Informe o setor de destino: TI
 O documento já se encontra no setor de destino ('TI').
-Cenário 4 — Teste da Busca em Profundidade (DFS de setores alcançáveis)
+## 3.4 Cenário 4 — Teste da Busca em Profundidade (DFS de setores alcançáveis)
 Verificação de todos os setores alcançáveis a partir de FINANCEIRO garantindo visita única mesmo na presença de ciclos (FINANCEIRO -> COMPRAS -> JURIDICO -> SECRETARIA -> ...).
 
 Entrada:
@@ -150,7 +150,7 @@ Escolha uma opção: 3
 Informe o setor de origem: FINANCEIRO
 Setores alcançáveis a partir de 'FINANCEIRO' (6):
 AUDITORIA -> DIRETORIA -> ARQUIVO -> JURIDICO -> SECRETARIA -> COMPRAS
-Cenário 5 — Consulta e operações com ID/Setor inexistente
+## 3.5 - Cenário 5 — Consulta e operações com ID/Setor inexistente
 Validação do tratamento de erro ao informar um setor não cadastrado (ALMOXARIFADO) nas operações de consulta, busca e suspensão.
 
 Entrada:
