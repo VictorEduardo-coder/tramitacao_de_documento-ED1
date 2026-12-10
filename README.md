@@ -61,3 +61,125 @@ Define os dados fictícios iniciais e entrega o grafo pronto para ser usado pelo
 
 * **Bloco `if __name__ == "__main__":`**
   Serve apenas para testar este módulo de forma isolada, sem interferir quando `dados.py` for importado pelos outros arquivos do grupo. Ele exibe a lista de adjacência inicial, testa a consulta em um setor comum (`PROTOCOLO`), em um setor sem saídas (`ARQUIVO`), em um setor inexistente (`ALMOXARIFADO`) e demonstra a suspensão do sentido `SECRETARIA -> JURIDICO` mantendo `JURIDICO -> SECRETARIA`.
+
+
+Validação e Cenários de Teste
+Abaixo estão documentadas as entradas e saídas obtidas na execução dos cenários obrigatórios e casos especiais no terminal.
+
+Cenário 1 — Consulta de vizinhos e caminho mínimo inicial (BFS)
+Entrada:
+
+Opção 2 →→ Setor: PROTOCOLO
+
+Opção 4 →→ Origem: PROTOCOLO | Destino: ARQUIVO
+
+Saída no terminal:
+
+Plaintext
+Escolha uma opção: 2
+Informe o nome do setor: PROTOCOLO
+Encaminhamentos disponíveis a partir de PROTOCOLO: SECRETARIA, RH, TI
+
+Escolha uma opção: 4
+Informe o setor de origem: PROTOCOLO
+Informe o setor de destino: ARQUIVO
+
+Caminho mínimo encontrado (3 repasse(s)):
+PROTOCOLO -> SECRETARIA -> DIRETORIA -> ARQUIVO
+Cenário 2 — Mudança de estado (suspensão de encaminhamento) e recálculo de rota
+Suspensão do encaminhamento direto SECRETARIA -> DIRETORIA e nova solicitação de caminho mínimo entre PROTOCOLO e ARQUIVO, obrigando o algoritmo a encontrar uma rota alternativa.
+
+Entrada:
+
+Opção 5 →→ Origem: SECRETARIA | Destino: DIRETORIA
+
+Opção 2 →→ Setor: SECRETARIA
+
+Opção 4 →→ Origem: PROTOCOLO | Destino: ARQUIVO
+
+Saída no terminal:
+
+Plaintext
+Escolha uma opção: 5
+Informe o setor de origem do encaminhamento: SECRETARIA
+Informe o setor de destino do encaminhamento: DIRETORIA
+Encaminhamento de 'SECRETARIA' para 'DIRETORIA' foi suspenso.
+
+Escolha uma opção: 2
+Informe o nome do setor: SECRETARIA
+Encaminhamentos disponíveis a partir de SECRETARIA: JURIDICO, COMPRAS
+
+Escolha uma opção: 4
+Informe o setor de origem: PROTOCOLO
+Informe o setor de destino: ARQUIVO
+
+Caminho mínimo encontrado (4 repasse(s)):
+PROTOCOLO -> SECRETARIA -> JURIDICO -> DIRETORIA -> ARQUIVO
+Cenário 3 — Destino inalcançável e origem igual ao destino
+Teste de rota impossível (a partir de ARQUIVO, que não possui saídas, até PROTOCOLO) e teste quando o documento já está no setor de destino.
+
+Entrada:
+
+Opção 4 →→ Origem: ARQUIVO | Destino: PROTOCOLO
+
+Opção 4 →→ Origem: TI | Destino: TI
+
+Saída no terminal:
+
+Plaintext
+Escolha uma opção: 4
+Informe o setor de origem: ARQUIVO
+Informe o setor de destino: PROTOCOLO
+Não há caminho disponível de 'ARQUIVO' para 'PROTOCOLO' com os encaminhamentos atuais.
+
+Escolha uma opção: 4
+Informe o setor de origem: TI
+Informe o setor de destino: TI
+O documento já se encontra no setor de destino ('TI').
+Cenário 4 — Teste da Busca em Profundidade (DFS de setores alcançáveis)
+Verificação de todos os setores alcançáveis a partir de FINANCEIRO garantindo visita única mesmo na presença de ciclos (FINANCEIRO -> COMPRAS -> JURIDICO -> SECRETARIA -> ...).
+
+Entrada:
+
+Opção 3 →→ Origem: FINANCEIRO
+
+Saída no terminal:
+
+Plaintext
+Escolha uma opção: 3
+Informe o setor de origem: FINANCEIRO
+Setores alcançáveis a partir de 'FINANCEIRO' (6):
+AUDITORIA -> DIRETORIA -> ARQUIVO -> JURIDICO -> SECRETARIA -> COMPRAS
+Cenário 5 — Consulta e operações com ID/Setor inexistente
+Validação do tratamento de erro ao informar um setor não cadastrado (ALMOXARIFADO) nas operações de consulta, busca e suspensão.
+
+Entrada:
+
+Opção 2 →→ Setor: ALMOXARIFADO
+
+Opção 3 →→ Origem: ALMOXARIFADO
+
+Opção 4 →→ Origem: ALMOXARIFADO | Destino: ARQUIVO
+
+Opção 5 →→ Origem: ALMOXARIFADO | Destino: ARQUIVO
+
+Saída no terminal:
+
+Plaintext
+Escolha uma opção: 2
+Informe o nome do setor: ALMOXARIFADO
+Setor 'ALMOXARIFADO' não encontrado.
+
+Escolha uma opção: 3
+Informe o setor de origem: ALMOXARIFADO
+Erro: Setor 'ALMOXARIFADO' não encontrado.
+
+Escolha uma opção: 4
+Informe o setor de origem: ALMOXARIFADO
+Informe o setor de destino: ARQUIVO
+Erro: Setor 'ALMOXARIFADO' não encontrado.
+
+Escolha uma opção: 5
+Informe o setor de origem do encaminhamento: ALMOXARIFADO
+Informe o setor de destino do encaminhamento: ARQUIVO
+Erro: O setor 'ALMOXARIFADO' não existe.
